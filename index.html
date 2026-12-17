@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lashya Das | Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--c:#00f0ff;--p:#ff2bd6;--v:#8a2bff;--n:#c26bff;--bg:#05010f;--ink:#e9e4ff;--dim:#9a8fc4;
+--cut:14px;--clip:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 20% 10%,#2a0a5e55,transparent 55%),radial-gradient(ellipse at 85% 70%,#ff2bd633,transparent 50%),radial-gradient(ellipse at 40% 95%,#00f0ff22,transparent 50%),var(--bg);
+color:var(--ink);font-family:'Rajdhani',system-ui,sans-serif;font-size:1.15rem;line-height:1.55;min-height:100vh}
+#space{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+main,header,footer{position:relative;z-index:1}
+h1,h2,h3{font-family:'Orbitron',sans-serif;letter-spacing:.04em;line-height:1.15}
+a{color:var(--c)}
+:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+
+/* HUD-style buttons: stepped corners, chevron arrows, node connector, neon purple glow */
+.btn{--hud:polygon(0 10px,10px 0,calc(100% - 26px) 0,calc(100% - 18px) 7px,100% 7px,100% calc(100% - 10px),calc(100% - 10px) 100%,26px 100%,18px calc(100% - 7px),0 calc(100% - 7px));
+position:relative;display:inline-block;vertical-align:top;margin-bottom:16px;border:0;background:none;padding:0;cursor:pointer;font:inherit;text-decoration:none;
+filter:drop-shadow(0 0 4px var(--n)) drop-shadow(0 0 14px #8a2bffaa);transition:filter .25s,transform .25s}
+.btn:hover,.btn:focus-visible{filter:drop-shadow(0 0 6px #e3b8ff) drop-shadow(0 0 22px var(--n)) drop-shadow(0 0 40px #8a2bff);transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn>span{position:relative;display:block;padding:.85rem 2.6rem .85rem 4rem;clip-path:var(--hud);overflow:hidden;
+background:linear-gradient(100deg,#7a2bff,#d08cff 50%,#7a2bff);color:#f4e8ff;
+font-family:'Orbitron',sans-serif;font-weight:500;font-size:.85rem;letter-spacing:.14em;text-shadow:0 0 8px var(--n)}
+.btn>span::before{content:"";position:absolute;inset:2px;clip-path:var(--hud);z-index:0;
+background:repeating-linear-gradient(135deg,#8a2bff22 0 2px,transparent 2px 7px),#0b0322;box-shadow:inset 0 0 18px #8a2bff66}
+.btn>span::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;z-index:1;
+background:linear-gradient(100deg,transparent,#e3b8ff66,transparent);transform:skewX(-25deg);transition:left .6s}
+.btn:hover>span::after{left:130%}
+.btn>span>b{position:relative;z-index:2;font-weight:inherit}
+/* left: three chevrons, right: diamond node */
+.btn>span>i{position:absolute;z-index:2;top:0;bottom:0;margin:auto 0}
+.btn>span>i:first-child{left:18px;width:24px;height:12px;background:var(--n);
+-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Cpath d='M0 0h4l4 6-4 6H0l4-6zM8 0h4l4 6-4 6H8l4-6zM16 0h4l4 6-4 6h-4l4-6z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12'%3E%3Cpath d='M0 0h4l4 6-4 6H0l4-6zM8 0h4l4 6-4 6H8l4-6zM16 0h4l4 6-4 6h-4l4-6z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.btn>span>i:last-child{right:20px;width:8px;height:8px;border:2px solid var(--n);transform:rotate(45deg);transition:background .25s}
+.btn:hover>span>i:first-child{animation:nudge .7s ease-in-out infinite}
+.btn:hover>span>i:last-child{background:var(--n)}
+@keyframes nudge{50%{transform:translateX(5px)}}
+/* node and connector line hanging under each button, like the panels in the HUD reference */
+.btn::before{content:"";position:absolute;left:24px;bottom:-9px;width:2px;height:10px;background:var(--n)}
+.btn::after{content:"";position:absolute;left:20px;bottom:-16px;width:6px;height:6px;border:2px solid var(--n);border-radius:50%;background:#0b0322}
+/* secondary buttons: same shape, dimmer frame */
+.btn.alt{filter:drop-shadow(0 0 3px #9d4dff) drop-shadow(0 0 10px #8a2bff66)}
+.btn.alt>span{background:linear-gradient(100deg,#4b1d9a,#a855ff 50%,#4b1d9a)}
+.btn.alt:hover,.btn.alt:focus-visible{filter:drop-shadow(0 0 6px #e3b8ff) drop-shadow(0 0 22px var(--n)) drop-shadow(0 0 40px #8a2bff)}
+
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding:1.2rem 5vw}
+.logo{font-family:'Orbitron';font-weight:800;color:#e3c2ff;text-shadow:0 0 4px #f0dcff,0 0 12px var(--n),0 0 26px #8a2bff;text-decoration:none;font-size:1.2rem}
+nav{display:flex;gap:.8rem;flex-wrap:wrap}
+nav .btn{margin-bottom:0}
+nav .btn::before,nav .btn::after{display:none}
+nav .btn>span{padding:.55rem 1.6rem .55rem 3rem;font-size:.75rem}
+nav .btn>span>i:first-child{left:14px;width:18px;height:9px}
+nav .btn>span>i:last-child{right:14px;width:6px;height:6px}
+
+.hero{min-height:72vh;display:flex;align-items:center;justify-content:space-between;gap:3rem;flex-wrap:wrap;padding:4rem 5vw;max-width:1200px}
+.intro{flex:1 1 420px}
+.hero h1{font-size:clamp(2.2rem,7vw,5rem);font-weight:800;color:#e3c2ff;
+text-shadow:0 0 4px #f0dcff,0 0 12px var(--n),0 0 28px #a43bff,0 0 56px #8a2bff,0 0 90px #8a2bff88;animation:rise 1.4s cubic-bezier(.2,.8,.2,1) both}
+.hero p{max-width:34em;color:#dcbcff;text-shadow:0 0 6px #b44dff99,0 0 20px #8a2bff77;margin:1.4rem 0 2.2rem;font-size:1.3rem;animation:rise 1.4s .25s cubic-bezier(.2,.8,.2,1) both}
+.hero .row{display:flex;gap:1.2rem;flex-wrap:wrap;animation:rise 1.4s .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px);filter:blur(6px)}}
+
+section{padding:4rem 5vw;max-width:1200px}
+section h2{font-size:clamp(1.5rem,3.5vw,2.2rem);color:var(--c);text-shadow:0 0 14px #00f0ff88;margin-bottom:.6rem}
+section>p.lead{color:var(--dim);max-width:40em;margin-bottom:2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.4rem}
+.card{position:relative;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:1.5rem 1.4rem 1.3rem;
+background:linear-gradient(160deg,#1a0a3acc,#0a0420cc);border:1px solid #8a2bff66;
+box-shadow:inset 0 0 30px #8a2bff22;transition:border-color .25s,box-shadow .25s,transform .25s}
+.card::before,.card::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--p);transition:all .25s}
+.card::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.card::after{bottom:-1px;right:-1px;border-left:0;border-top:0;border-color:var(--c)}
+.card:hover{border-color:var(--c);box-shadow:0 0 24px #00f0ff55,inset 0 0 30px #00f0ff22;transform:translateY(-4px)}
+.card:hover::before,.card:hover::after{width:34px;height:34px}
+.card h3{font-size:1.1rem;color:#fff;margin-bottom:.5rem}
+.card p{color:var(--dim);font-size:1.05rem}
+.card .tag{display:inline-block;margin-top:.9rem;color:var(--p);font-weight:600;font-size:.95rem;text-shadow:0 0 8px #ff2bd699}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.chip{padding:.25rem .9rem;border:1px solid var(--v);clip-path:var(--clip);--cut:8px;color:var(--ink);font-weight:500;background:#8a2bff22}
+footer{padding:3rem 5vw 4rem;color:var(--dim);font-size:1rem}
+
+.avatar{filter:drop-shadow(0 0 18px var(--v)) drop-shadow(0 0 34px #ff2bd655);animation:rise 1.4s .3s cubic-bezier(.2,.8,.2,1) both}
+.avatar>div{padding:3px;background:linear-gradient(135deg,var(--c),var(--v),var(--p));clip-path:var(--clip);--cut:34px}
+.avatar img{display:block;width:200px;height:200px;object-fit:cover;clip-path:var(--clip)}
+.status{color:var(--dim);padding:1rem 0;display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+[hidden]{display:none!important}
+
+/* Project modal and shuttle */
+#shuttle{position:fixed;top:42%;left:0;width:260px;z-index:20;pointer-events:none;opacity:0;filter:drop-shadow(0 0 14px var(--c)) drop-shadow(0 0 30px var(--p))}
+#modal{position:fixed;inset:0;z-index:15;display:grid;place-items:center;padding:1rem;background:#05010fcc;backdrop-filter:blur(3px);
+opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+#modal.open{opacity:1;visibility:visible}
+.panel{width:min(640px,100%);max-height:90vh;overflow:auto;padding:2.2rem 2rem;background:linear-gradient(160deg,#1c0b40ee,#080218ee);
+border:1px solid var(--c);box-shadow:0 0 40px #00f0ff55,0 0 90px #ff2bd633,inset 0 0 40px #8a2bff33;
+transform:scale(.9) translateY(30px);transition:transform .6s cubic-bezier(.2,.9,.2,1)}
+#modal.open .panel{transform:none}
+.panel h2{font-size:1.6rem;margin-bottom:.3rem}
+.panel .kind{color:var(--p);font-weight:600;margin-bottom:1rem;text-shadow:0 0 8px #ff2bd699}
+.panel .acts{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.8rem}
+
+@media (max-width:600px){nav{display:none}.hero{min-height:70vh}.btn>span{padding:.75rem 2rem .75rem 3.6rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="space" aria-hidden="true"></canvas>
+
+<svg id="shuttle" viewBox="0 0 260 90" aria-hidden="true">
+  <defs>
+    <linearGradient id="hull" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a2bff"/><stop offset="1" stop-color="#00f0ff"/></linearGradient>
+    <linearGradient id="fl" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ff2bd6"/><stop offset="1" stop-color="#ff2bd600"/></linearGradient>
+  </defs>
+  <path d="M0 45 L70 38 L150 40 L215 30 L255 45 L215 60 L150 50 L70 52Z" fill="url(#fl)" opacity=".9"/>
+  <path d="M70 38 L150 28 L215 40 L255 45 L215 50 L150 62 L70 52Z" fill="#0a0420" stroke="url(#hull)" stroke-width="2.5"/>
+  <path d="M120 30 L170 4 L190 6 L165 34Z M120 60 L170 86 L190 84 L165 56Z" fill="#0a0420" stroke="#ff2bd6" stroke-width="2"/>
+  <path d="M190 43 L240 45 L190 47Z" fill="#00f0ff"/>
+</svg>
+
+<header>
+  <a class="logo" href="#top">LASHYA DAS</a>
+  <nav>
+    <a class="btn alt" href="#projects"><span><i></i><b>Projects</b><i></i></span></a>
+    <a class="btn alt" href="#contact"><span><i></i><b>Contact</b><i></i></span></a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="intro">
+      <h1>Lashya Das</h1>
+      <p>Hey there! I'm Lashya, a computer science engineer, developer, and researcher with a deep fascination for the final frontier. Welcome to my corner of the web—feel free to orbit through my latest projects.</p>
+      <div class="row">
+        <a class="btn" href="#projects"><span><i></i><b>Explore projects</b><i></i></span></a>
+        <a class="btn alt" href="#contact"><span><i></i><b>Get in touch</b><i></i></span></a>
+      </div>
+    </div>
+    <div class="avatar" id="avatar" hidden><div><img id="av" alt="Lashya's GitHub profile picture" width="200" height="200"></div></div>
+  </div>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <p class="lead">Select any project to launch into its details.</p>
+    <div id="status" class="status" role="status" hidden></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p class="lead">Want to collaborate on a project or a paper? Send a signal.</p>
+    <div style="display:flex;gap:1.2rem;flex-wrap:wrap">
+      <a class="btn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=lashyadas22@gmail.com&amp;su=Hello%20Lashya" target="_blank" rel="noopener"><span><i></i><b>Email me</b><i></i></span></a>
+      <a class="btn alt" href="https://www.linkedin.com/in/lashya-das-926923384" target="_blank" rel="noopener"><span><i></i><b>LinkedIn</b><i></i></span></a>
+      <a class="btn alt" href="https://github.com/LashYA-cooks" target="_blank" rel="noopener"><span><i></i><b>GitHub</b><i></i></span></a>
+    </div>
+    <p class="lead" style="margin:1.4rem 0 0">Or write to <a href="mailto:lashyadas22@gmail.com">lashyadas22@gmail.com</a></p>
+  </section>
+</main>
+<footer>Deployed on AWS S3 and CloudFront with GitHub Actions.</footer>
+
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt" aria-hidden="true">
+  <div class="panel">
+    <h2 id="mt"></h2>
+    <div class="kind" id="mk"></div>
+    <p id="md"></p>
+    <div class="chips" id="ms"></div>
+    <div class="acts">
+      <a class="btn" id="ml" href="https://github.com/LashYA-cooks" target="_blank" rel="noopener"><span><i></i><b>View on GitHub</b><i></i></span></a>
+      <a class="btn" id="ld" href="#" target="_blank" rel="noopener" hidden><span><i></i><b>Live demo</b><i></i></span></a>
+      <button class="btn alt" id="mc" type="button"><span><i></i><b>Return to base</b><i></i></span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+const USER='LashYA-cooks';
+const HIDE=[]; // repo names to keep off the page, e.g. ['cloud-portfolio']
+// Snapshot of my current repos so they show instantly (and if GitHub is unreachable).
+// The live GitHub list below adds new repos and refreshes details automatically.
+const SEED=[
+{name:'cloud-portfolio',lang:null,d:'This portfolio, hosted on AWS S3 and CloudFront and deployed automatically with GitHub Actions.'},
+{name:'UniTrack',lang:'Dart',d:'A Flutter app that tracks university buses around the KIIT campus.'},
+{name:'QuestArena',lang:'Dart',d:'A real-time multiplayer quiz battle platform.'},
+{name:'JAGOO',lang:'Dart'},
+{name:'FOLIO_MODIFIED',lang:'Dart'},
+{name:'folio',lang:'Dart'},
+{name:'spend_wise_final',lang:'C++'},
+{name:'spend_wise_new',lang:'C++'},
+{name:'IIoT-IDS',lang:null,d:'IIoT based intrusion detection system using ESP32 and Blynk for real-time monitoring.'}
+];
+const P=[],grid=document.getElementById('grid'),statusEl=document.getElementById('status');
+
+function say(text,retry){
+  statusEl.textContent=text;statusEl.hidden=false;
+  if(retry){const b=document.createElement('button');b.className='btn alt';b.type='button';
+    b.innerHTML='<span><i></i><b>Retry</b><i></i></span>';b.onclick=load;statusEl.appendChild(b)}
+}
+async function gh(path){
+  const k='gh:'+path;
+  try{const c=JSON.parse(sessionStorage.getItem(k));if(c&&Date.now()-c.t<3e5)return c.d}catch(e){}
+  const r=await fetch('https://api.github.com'+path,{headers:{Accept:'application/vnd.github+json'}});
+  if(!r.ok)throw new Error(String(r.status));
+  const d=await r.json();
+  try{sessionStorage.setItem(k,JSON.stringify({t:Date.now(),d}))}catch(e){}
+  return d;
+}
+function toProject(r){
+  const lang=r.language||r.lang||null;
+  const when=r.pushed_at?new Date(r.pushed_at).toLocaleDateString('en',{month:'short',year:'numeric'}):'';
+  return {t:r.name,lang:lang||'Project',k:(lang?lang:'Project')+(when?', updated '+when:''),
+    d:r.description||r.d||'A project on my GitHub.',s:[lang,...(r.topics||[])].filter(Boolean),
+    link:r.html_url||('https://github.com/'+USER+'/'+r.name),home:r.homepage||''};
+}
+function render(){
+  grid.textContent='';
+  P.forEach((p,i)=>{const b=document.createElement('button');b.className='card';b.type='button';
+    b.innerHTML='<h3></h3><p></p><span class="tag"></span>';
+    b.querySelector('h3').textContent=p.t;b.querySelector('p').textContent=p.d;
+    b.querySelector('.tag').textContent='Launch: '+p.lang;
+    b.onclick=()=>openP(i,b);grid.appendChild(b)});
+}
+async function load(){
+  // 1) show the built-in snapshot right away
+  P.length=0;SEED.forEach(r=>P.push(toProject(r)));render();statusEl.hidden=true;
+  // 2) then merge in the live list from GitHub (new repos first, newest push first)
+  try{
+    const [u,repos]=await Promise.all([gh('/users/'+USER).catch(()=>null),gh('/users/'+USER+'/repos?per_page=100&sort=pushed')]);
+    if(u&&u.avatar_url){document.getElementById('av').src=u.avatar_url;document.getElementById('avatar').hidden=false}
+    const live=repos.filter(r=>!HIDE.includes(r.name)).map(r=>{const sd=SEED.find(x=>x.name.toLowerCase()===r.name.toLowerCase());return toProject(sd&&!r.description?{...r,d:sd.d}:r)});
+    const seen=new Set(live.map(p=>p.t.toLowerCase()));
+    SEED.forEach(r=>{if(!seen.has(r.name.toLowerCase())&&!HIDE.includes(r.name))live.push(toProject(r))});
+    P.length=0;live.forEach(p=>P.push(p));render();
+  }catch(e){
+    // Snapshot stays visible; just let the visitor know the live refresh failed.
+    say(e.message==='403'?'Showing saved projects. GitHub is limiting requests from this network, so new repos may be missing for now.'
+      :'Showing saved projects. Could not reach GitHub for the latest list.',true);
+  }
+}
+load();
+
+/* Starfield: stars rush toward the viewer; "target" speed drives the warp */
+const cv=document.getElementById('space'),cx=cv.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,speed=1,target=1,mx=0,my=0;const cols=['#00f0ff','#ff2bd6','#8a2bff','#ffffff'];
+const stars=[];const mk=()=>({x:(Math.random()-.5)*2*innerWidth,y:(Math.random()-.5)*2*innerHeight,z:Math.random()*innerWidth+1,c:cols[Math.random()*4|0]});
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}addEventListener('resize',rs);rs();
+for(let i=0;i<450;i++)stars.push(mk());
+addEventListener('mousemove',e=>{mx=e.clientX/W-.5;my=e.clientY/H-.5});
+function frame(){
+  speed+=(target-speed)*.06;cx.clearRect(0,0,W,H);
+  const f=W*.5,ox=W/2-mx*50,oy=H/2-my*50;
+  for(const s of stars){
+    const pz=s.z;s.z-=speed*(reduce?.2:1)*2+.3;
+    if(s.z<1){Object.assign(s,mk(),{z:W});continue}
+    const px=ox+s.x/s.z*f,py=oy+s.y/s.z*f,qx=ox+s.x/pz*f,qy=oy+s.y/pz*f;
+    if(px<0||px>W||py<0||py>H){Object.assign(s,mk(),{z:W});continue}
+    cx.strokeStyle=s.c;cx.shadowColor=s.c;cx.shadowBlur=speed>8?10:4;
+    cx.lineWidth=(1-s.z/W)*2.6+.3;cx.beginPath();cx.moveTo(qx,qy);cx.lineTo(px,py);cx.stroke();
+  }
+  requestAnimationFrame(frame)}
+frame();
+
+/* Project modal with shuttle flyby */
+const modal=document.getElementById('modal'),sh=document.getElementById('shuttle');let opener=null;
+function openP(i,el){
+  const p=P[i];opener=el;
+  document.getElementById('mt').textContent=p.t;document.getElementById('mk').textContent=p.k;
+  document.getElementById('md').textContent=p.d;
+  const ms=document.getElementById('ms');ms.innerHTML='';
+  p.s.forEach(x=>{const c=document.createElement('span');c.className='chip';c.textContent=x;ms.appendChild(c)});
+  document.getElementById('ml').href=p.link;
+  const ld=document.getElementById('ld'),ok=/^https?:\/\//.test(p.home||'');ld.hidden=!ok;if(ok)ld.href=p.home;
+  const show=()=>{modal.classList.add('open');modal.setAttribute('aria-hidden','false');target=reduce?1:4;document.getElementById('mc').focus()};
+  if(reduce){show();return}
+  target=48;
+  sh.animate([{transform:'translateX(-30vw) scale(.8)',opacity:0},{opacity:1,offset:.2},{transform:'translateX(115vw) scale(1.25)',opacity:1}],
+    {duration:1300,easing:'cubic-bezier(.6,0,.4,1)'});
+  setTimeout(show,750);
+}
+function closeP(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');target=1;if(opener)opener.focus()}
+document.getElementById('mc').onclick=closeP;
+modal.addEventListener('click',e=>{if(e.target===modal)closeP()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeP()});
+</script>
+</body>
+</html>
